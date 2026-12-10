@@ -1,0 +1,208 @@
+* {
+  box-sizing: border-box;
+}
+html, body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+  background-color: #060908;
+  color: #e2e8f0;
+  overflow-x: hidden;
+}
+.neon-title {
+  color: #21ff00;
+  text-shadow: 0 0 10px rgba(33, 255, 0, 0.45), 0 0 26px rgba(33, 255, 0, 0.22);
+}
+.neon-text {
+  color: #21ff00;
+}
+.region-card {
+  background: linear-gradient(180deg, #0b1215 0%, #070b0d 100%);
+  border: 1.5px solid #1b2832;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.region-card:hover {
+  border-color: #2c4254;
+  transform: translateY(-1px);
+}
+.region-card.active {
+  border-color: #1d9bf0;
+  box-shadow: 0 0 18px rgba(29, 155, 240, 0.28), inset 0 0 12px rgba(29, 155, 240, 0.08);
+}
+.leader-card {
+  background: linear-gradient(180deg, #0c1216 0%, #070b0d 100%);
+  border: 1.5px solid #1c2730;
+  transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.leader-card:hover {
+  border-color: #334859;
+  transform: translateY(-1px);
+}
+.leader-card.active {
+  border-color: #ff4d4d;
+  box-shadow: 0 0 18px rgba(255, 77, 77, 0.35), inset 0 0 12px rgba(255, 77, 77, 0.1);
+}
+.pkmn-tile {
+  background: linear-gradient(180deg, #0e1419 0%, #080c0f 100%);
+  border: 1px solid #1b242c;
+  transition: transform 0.14s ease, border-color 0.14s ease, box-shadow 0.14s ease;
+}
+.pkmn-tile:hover {
+  border-color: #364959;
+  transform: translateY(-2px);
+}
+.pkmn-tile.selected {
+  border: 1.5px solid #21ff00;
+  box-shadow: 0 0 16px rgba(33, 255, 0, 0.35), inset 0 0 10px rgba(33, 255, 0, 0.12);
+}
+.team-pkmn-card {
+  background: linear-gradient(180deg, #0d151d 0%, #080d12 100%);
+  border-top: 2px solid #21ff00;
+  border-left: 1px solid #182330;
+  border-right: 1px solid #182330;
+  border-bottom: 1px solid #182330;
+}
+.team-pkmn-card.highlighted-match {
+  border-color: #38bdf8;
+  border-top: 2px solid #38bdf8;
+  box-shadow: 0 0 14px rgba(56, 189, 248, 0.25);
+}
+.embedded-team-panel {
+  background: linear-gradient(180deg, #0b1218 0%, #070c10 100%);
+  border: 1.5px solid #1b2a38;
+  box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55);
+}
+.move-chip {
+  background-color: #111820;
+  border: 1px solid #1f2b38;
+  color: #21ff00;
+}
+.dark-input {
+  background-color: #0b1115;
+  border: 1px solid #253340;
+  color: #f1f5f9;
+  border-radius: 0.5rem;
+}
+.dark-input:focus {
+  outline: none;
+  border-color: #21ff00;
+  box-shadow: 0 0 0 2px rgba(33, 255, 0, 0.15);
+}
+.step-text-safe {
+  white-space: pre-line;
+  overflow-wrap: anywhere;
+  word-break: break-word;
+  line-height: 1.55;
+}
+.nested-branch {
+  position: relative;
+  margin-left: 0.75rem;
+  padding-left: 0.9rem;
+  border-left: 1.5px solid rgba(33, 255, 0, 0.28);
+}
+@media (min-width: 640px) {
+  .nested-branch {
+    margin-left: 1.1rem;
+    padding-left: 1.15rem;
+  }
+}
+.nested-node-row {
+  position: relative;
+}
+.nested-node-row::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 1.05rem;
+  width: 0.75rem;
+  height: 1.5px;
+  background-color: rgba(33, 255, 0, 0.35);
+}
+@media (min-width: 640px) {
+  .nested-node-row::before {
+    left: -1.15rem;
+    width: 1rem;
+  }
+}
+.ui-editable {
+  outline: 1px dashed rgba(33, 255, 0, 0.55);
+  outline-offset: 2px;
+  border-radius: 4px;
+  cursor: text;
+}
+.ui-editable:focus {
+  outline: 2px solid #21ff00;
+  background: rgba(33, 255, 0, 0.08);
+}
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: #070b09;
+}
+::-webkit-scrollbar-thumb {
+  background: #1e2a33;
+  border-radius: 9999px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #2f4252;
+}
+/* ===== Tamaño uniforme de entrenadores y Pokémon ===== */
+#leadersGrid .leader-card {
+  position: relative;
+  height: 115px;
+  min-height: 0;
+  padding: 0;
+  overflow: hidden;
+  display: block;
+}
+#leadersGrid .leader-card .leader-img-box {
+  position: absolute; inset: 0;
+  width: 100%; height: 100%;
+  border: 0; background: transparent; border-radius: 0; box-shadow: none;
+  display: flex; align-items: center; justify-content: center;
+}
+#leadersGrid .leader-card .leader-img-box img {
+  width: 100%; height: 100%; max-height: 105px; object-fit: contain;
+}
+#leadersGrid .leader-card .leader-name {
+  position: absolute; inset: 0; z-index: 2;
+  display: flex; align-items: center; justify-content: center;
+  color: #21ff00; font-size: 15px; font-weight: 800;
+  text-shadow: 0 1px 3px rgba(0,0,0,.9), 0 0 6px rgba(0,0,0,.8);
+  pointer-events: none;
+}
+#pokemonGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, 90px);
+  gap: 9px;
+}
+#pokemonGrid .pkmn-tile {
+  position: relative;
+  width: 90px; height: 90px; min-height: 0;
+  padding: 0; overflow: hidden;
+  display: block;
+}
+#pokemonGrid .pkmn-tile .pk-sprite {
+  position: absolute; left: 0; right: 0; top: 0; bottom: 18px;
+  display: flex; align-items: center; justify-content: center;
+}
+#pokemonGrid .pkmn-tile .pk-sprite img { width: 72px; height: 72px; }
+#pokemonGrid .pkmn-tile .pk-name {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 18px;
+  display: flex; align-items: center; justify-content: center;
+  background: rgba(0,0,0,.45);
+  color: #21ff00; font-size: 10px; font-weight: 800;
+  text-transform: uppercase; white-space: nowrap; overflow: hidden;
+}
+
+/* ===== Pista visual en Modo Edición: doble clic para renombrar ===== */
+body.edit-on #leadersGrid .leader-card .leader-name,
+body.edit-on #pokemonGrid .pkmn-tile .pk-name {
+  outline: 1px dashed rgba(33, 255, 0, 0.55);
+  outline-offset: -2px;
+}
+
+/* ===== Elementos que solo se ven en Modo Edición ===== */
+body:not(.edit-on) .edit-only {
+  display: none !important;
+}
